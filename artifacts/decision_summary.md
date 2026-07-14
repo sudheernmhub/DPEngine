@@ -1,6 +1,6 @@
 # Decision Summary
 
-- Run mode (LLM): **offline**  |  Model: `claude-opus-4-8`  |  Generated: 2026-07-14T20:02:09.024378+00:00
+- Run mode (LLM): **offline**  |  Model: `claude-opus-4-8`  |  Generated: 2026-07-14T20:10:59.164631+00:00
 - Requests: **4**  |  auto_approve: **1**, human_review: **1**, block: **2**  |  executable now: **1**
 
 | Request | Type | Env | Decision | Executable |

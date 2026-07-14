@@ -56,6 +56,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="never prompt; leave human-review items pending")
     parser.add_argument("--resume", action="store_true",
                         help="resume from the run-state ledger instead of starting fresh")
+    parser.add_argument("--serve", action="store_true",
+                        help="start the local web UI instead of a one-shot CLI run")
+    parser.add_argument("--host", default="127.0.0.1", help="web UI host (with --serve)")
+    parser.add_argument("--port", type=int, default=8137, help="web UI port (with --serve)")
     parser.add_argument("--quiet", action="store_true", help="reduce logging")
     args = parser.parse_args(argv)
 
@@ -63,6 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     verbose = not args.quiet
 
     try:
+        if args.serve:
+            from dp_engine.webapp import serve
+            serve(settings, host=args.host, port=args.port)
+            return 0
+
         if args.simulate:
             report = run_simulation(settings, Path(args.simulate), verbose=verbose)
             audit.ensure_dir(settings.artifacts_dir)

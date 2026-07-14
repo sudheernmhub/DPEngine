@@ -28,6 +28,10 @@ make test                      # or:  python -m pytest -q
 
 # 5. Policy simulation (baseline vs alternate policy)
 make simulate                  # or:  python -m dp_engine --simulate policy_config_strict.json
+
+# 6. Local web UI (dashboard + human-review approve/reject) — no extra deps
+make serve                     # or:  python -m dp_engine --serve --port 8137
+#   then open http://127.0.0.1:8137/
 ```
 
 > On this repo's machine, `python` resolves via the project venv. If `python`

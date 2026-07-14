@@ -151,27 +151,27 @@
     "stage_history": [
       {
         "stage": "INGESTED",
-        "timestamp": "2026-07-14T20:02:08.972063+00:00",
+        "timestamp": "2026-07-14T20:10:59.146015+00:00",
         "detail": "loaded CR-101"
       },
       {
         "stage": "POLICY_CHECKED",
-        "timestamp": "2026-07-14T20:02:08.972433+00:00",
+        "timestamp": "2026-07-14T20:10:59.146327+00:00",
         "detail": "risk=low, blockers=0"
       },
       {
         "stage": "LLM_REVIEWED",
-        "timestamp": "2026-07-14T20:02:08.974173+00:00",
+        "timestamp": "2026-07-14T20:10:59.148171+00:00",
         "detail": "risk=low, action=approve"
       },
       {
         "stage": "DECISION_RECONCILED",
-        "timestamp": "2026-07-14T20:02:08.975022+00:00",
+        "timestamp": "2026-07-14T20:10:59.148921+00:00",
         "detail": ""
       },
       {
         "stage": "FINALISED",
-        "timestamp": "2026-07-14T20:02:09.014448+00:00",
+        "timestamp": "2026-07-14T20:10:59.154728+00:00",
         "detail": "executable=True"
       }
     ]
@@ -345,27 +345,27 @@
     "stage_history": [
       {
         "stage": "INGESTED",
-        "timestamp": "2026-07-14T20:02:08.975049+00:00",
+        "timestamp": "2026-07-14T20:10:59.148987+00:00",
         "detail": "loaded CR-102"
       },
       {
         "stage": "POLICY_CHECKED",
-        "timestamp": "2026-07-14T20:02:08.975176+00:00",
+        "timestamp": "2026-07-14T20:10:59.149113+00:00",
         "detail": "risk=critical, blockers=2"
       },
       {
         "stage": "LLM_REVIEWED",
-        "timestamp": "2026-07-14T20:02:09.007876+00:00",
+        "timestamp": "2026-07-14T20:10:59.150666+00:00",
         "detail": "risk=critical, action=block"
       },
       {
         "stage": "DECISION_RECONCILED",
-        "timestamp": "2026-07-14T20:02:09.008596+00:00",
+        "timestamp": "2026-07-14T20:10:59.151455+00:00",
         "detail": ""
       },
       {
         "stage": "FINALISED",
-        "timestamp": "2026-07-14T20:02:09.014573+00:00",
+        "timestamp": "2026-07-14T20:10:59.154779+00:00",
         "detail": "executable=False"
       }
     ]
@@ -537,27 +537,27 @@
     "stage_history": [
       {
         "stage": "INGESTED",
-        "timestamp": "2026-07-14T20:02:09.008624+00:00",
+        "timestamp": "2026-07-14T20:10:59.151483+00:00",
         "detail": "loaded CR-103"
       },
       {
         "stage": "POLICY_CHECKED",
-        "timestamp": "2026-07-14T20:02:09.008761+00:00",
+        "timestamp": "2026-07-14T20:10:59.151589+00:00",
         "detail": "risk=critical, blockers=1"
       },
       {
         "stage": "LLM_REVIEWED",
-        "timestamp": "2026-07-14T20:02:09.009868+00:00",
+        "timestamp": "2026-07-14T20:10:59.152618+00:00",
         "detail": "risk=critical, action=block"
       },
       {
         "stage": "DECISION_RECONCILED",
-        "timestamp": "2026-07-14T20:02:09.010560+00:00",
+        "timestamp": "2026-07-14T20:10:59.153089+00:00",
         "detail": ""
       },
       {
         "stage": "FINALISED",
-        "timestamp": "2026-07-14T20:02:09.014636+00:00",
+        "timestamp": "2026-07-14T20:10:59.154805+00:00",
         "detail": "executable=False"
       }
     ]
@@ -716,38 +716,38 @@
       "justification": "no human decision supplied (non-interactive run); left pending.",
       "reviewer": "system-default",
       "requested_evidence": [],
-      "timestamp": "2026-07-14T20:02:09.014381+00:00"
+      "timestamp": "2026-07-14T20:10:59.154700+00:00"
     },
     "executable": false,
     "stage_history": [
       {
         "stage": "INGESTED",
-        "timestamp": "2026-07-14T20:02:09.010576+00:00",
+        "timestamp": "2026-07-14T20:10:59.153106+00:00",
         "detail": "loaded CR-104"
       },
       {
         "stage": "POLICY_CHECKED",
-        "timestamp": "2026-07-14T20:02:09.010661+00:00",
+        "timestamp": "2026-07-14T20:10:59.153209+00:00",
         "detail": "risk=medium, blockers=0"
       },
       {
         "stage": "LLM_REVIEWED",
-        "timestamp": "2026-07-14T20:02:09.013455+00:00",
+        "timestamp": "2026-07-14T20:10:59.154191+00:00",
         "detail": "risk=medium, action=human_review"
       },
       {
         "stage": "DECISION_RECONCILED",
-        "timestamp": "2026-07-14T20:02:09.014295+00:00",
+        "timestamp": "2026-07-14T20:10:59.154673+00:00",
         "detail": ""
       },
       {
         "stage": "HUMAN_REVIEW_REQUIRED",
-        "timestamp": "2026-07-14T20:02:09.014664+00:00",
+        "timestamp": "2026-07-14T20:10:59.154827+00:00",
         "detail": "human outcome=pending"
       },
       {
         "stage": "FINALISED",
-        "timestamp": "2026-07-14T20:02:09.014670+00:00",
+        "timestamp": "2026-07-14T20:10:59.154832+00:00",
         "detail": "executable=False"
       }
     ]

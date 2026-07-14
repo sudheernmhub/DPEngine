@@ -6,7 +6,7 @@
 
 PY ?= python
 
-.PHONY: help setup run validate simulate test clean
+.PHONY: help setup run validate simulate serve test clean
 
 help:
 	@echo "Targets:"
@@ -14,6 +14,7 @@ help:
 	@echo "  run       Execute the staged gateway pipeline (writes artifacts/)"
 	@echo "  validate  Run the artifact + gate validation checks"
 	@echo "  simulate  Run baseline vs strict policy and report decision deltas"
+	@echo "  serve     Start the local web UI (dashboard + human review)"
 	@echo "  test      Run the pytest unit test suite"
 	@echo "  clean     Remove generated artifacts"
 
@@ -30,6 +31,9 @@ validate:
 
 simulate:
 	$(PY) -m dp_engine --simulate policy_config_strict.json
+
+serve:
+	$(PY) -m dp_engine --serve --port 8137
 
 test:
 	$(PY) -m pytest -q
