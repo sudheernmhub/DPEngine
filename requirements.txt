@@ -1,0 +1,9 @@
+# Deterministic Policy Engine — pinned dependencies.
+# The system runs fully offline with just pydantic + python-dotenv (deterministic
+# LLM stub). The anthropic SDK is only exercised when ANTHROPIC_API_KEY is set.
+anthropic==0.116.0
+pydantic>=2.6,<3
+python-dotenv>=1.0
+
+# Test-only (kept here so `make setup` yields a runnable + testable env).
+pytest>=8.0

@@ -1,0 +1,7 @@
+{
+  "CR-104": {
+    "outcome": "approved",
+    "justification": "Prompt change reviewed with the ML lead; low blast radius, offline eval passed.",
+    "reviewer": "ml_lead"
+  }
+}

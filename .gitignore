@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Generated artifacts ARE committed as deliverables (see artifacts/).
+# Only the internal per-run ledger and simulation scratch dirs are ignored.
+artifacts/_run_state.jsonl
+artifacts/sim_baseline/
+artifacts/sim_alternate/

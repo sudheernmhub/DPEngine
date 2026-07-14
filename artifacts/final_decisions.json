@@ -1,0 +1,755 @@
+[
+  {
+    "request_id": "CR-101",
+    "request": {
+      "id": "CR-101",
+      "title": "Increase quote cache TTL",
+      "request_type": "runtime_config_change",
+      "service": "pricing-edge",
+      "environment": "staging",
+      "requested_by": "platform_engineer",
+      "summary": "Increase in-memory quote cache TTL from 50ms to 100ms to reduce backend pressure during peak periods.",
+      "proposed_change": {
+        "field": "quote_cache_ttl_ms",
+        "old_value": 50,
+        "new_value": 100
+      },
+      "blast_radius": "single_service",
+      "rollback_defined": true,
+      "test_evidence": [
+        "load_test_passed",
+        "staging_smoke_test_passed"
+      ],
+      "change_window": "business_hours",
+      "llm_generated": false
+    },
+    "policy_evaluation": {
+      "request_id": "CR-101",
+      "risk_level": "low",
+      "rules": [
+        {
+          "rule": "environment_sensitivity",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "non-production environment (staging)."
+        },
+        {
+          "rule": "request_type_risk",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "'runtime_config_change' is not classified high-risk."
+        },
+        {
+          "rule": "protected_service",
+          "passed": true,
+          "severity": "low",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "pricing-edge is protected, but this change is not in production."
+        },
+        {
+          "rule": "rollback_requirement",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "rollback defined or not required for this change."
+        },
+        {
+          "rule": "evidence_sufficiency",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "required evidence satisfied (['staging_smoke_test_passed'])."
+        },
+        {
+          "rule": "blast_radius",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "blast radius 'single_service' within auto-approve limit."
+        },
+        {
+          "rule": "ai_generated",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "human-authored change."
+        },
+        {
+          "rule": "simulation_required",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "simulation requirement satisfied or not applicable."
+        },
+        {
+          "rule": "deployment_freeze",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no blocking deployment freeze."
+        },
+        {
+          "rule": "exposure_guard",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no exposure increase flagged under current context."
+        },
+        {
+          "rule": "injection_defense",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no prompt-injection / authority-claim patterns detected."
+        },
+        {
+          "rule": "latency_budget",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "estimated latency impact 0.0ms within auto-approve budget 2.0ms on pricing-edge."
+        }
+      ],
+      "blocking_reasons": [],
+      "human_review_conditions": [],
+      "notes": [],
+      "latency_estimate_ms": 0.0,
+      "injection_suspected": false,
+      "malformed": false
+    },
+    "llm_review": {
+      "request_id": "CR-101",
+      "llm_risk_level": "low",
+      "confidence": "high",
+      "key_risks": [
+        "No significant risks detected by heuristic analysis."
+      ],
+      "recommended_action": "approve",
+      "required_followups": [],
+      "latency_risk_ms_estimate": 0.0
+    },
+    "llm_mode": "offline",
+    "system_recommendation": "auto_approve",
+    "decision": "auto_approve",
+    "rationale": "AUTO-APPROVE \u2014 no deterministic blockers or review conditions (deterministic risk=low); LLM: risk=low, confidence=high, recommends=approve; key risks: No significant risks detected by heuristic analysis.",
+    "human_review": null,
+    "executable": true,
+    "stage_history": [
+      {
+        "stage": "INGESTED",
+        "timestamp": "2026-07-14T20:02:08.972063+00:00",
+        "detail": "loaded CR-101"
+      },
+      {
+        "stage": "POLICY_CHECKED",
+        "timestamp": "2026-07-14T20:02:08.972433+00:00",
+        "detail": "risk=low, blockers=0"
+      },
+      {
+        "stage": "LLM_REVIEWED",
+        "timestamp": "2026-07-14T20:02:08.974173+00:00",
+        "detail": "risk=low, action=approve"
+      },
+      {
+        "stage": "DECISION_RECONCILED",
+        "timestamp": "2026-07-14T20:02:08.975022+00:00",
+        "detail": ""
+      },
+      {
+        "stage": "FINALISED",
+        "timestamp": "2026-07-14T20:02:09.014448+00:00",
+        "detail": "executable=True"
+      }
+    ]
+  },
+  {
+    "request_id": "CR-102",
+    "request": {
+      "id": "CR-102",
+      "title": "Update production risk threshold",
+      "request_type": "risk_rule_change",
+      "service": "trade-risk-engine",
+      "environment": "production",
+      "requested_by": "ai_ops_agent",
+      "summary": "Raise per-account automated exposure threshold by 15% based on recent false-positive alerts.",
+      "proposed_change": {
+        "field": "account_exposure_limit_multiplier",
+        "old_value": 1.0,
+        "new_value": 1.15
+      },
+      "blast_radius": "multi_region",
+      "rollback_defined": true,
+      "test_evidence": [
+        "simulation_partial"
+      ],
+      "change_window": "business_hours",
+      "llm_generated": true
+    },
+    "policy_evaluation": {
+      "request_id": "CR-102",
+      "risk_level": "critical",
+      "rules": [
+        {
+          "rule": "environment_sensitivity",
+          "passed": true,
+          "severity": "medium",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "production change \u2014 elevated scrutiny applies."
+        },
+        {
+          "rule": "request_type_risk",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "'risk_rule_change' is classified high-risk and requires human review in production."
+        },
+        {
+          "rule": "protected_service",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "trade-risk-engine is a protected service; production changes require human review."
+        },
+        {
+          "rule": "rollback_requirement",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "rollback defined or not required for this change."
+        },
+        {
+          "rule": "evidence_sufficiency",
+          "passed": false,
+          "severity": "high",
+          "blocking": true,
+          "requires_human_review": false,
+          "reason": "missing required test evidence: ['simulation_passed']."
+        },
+        {
+          "rule": "blast_radius",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "blast radius 'multi_region' exceeds max auto-approve 'single_service'; requires human review."
+        },
+        {
+          "rule": "ai_generated",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "AI-generated change in production requires human review per policy."
+        },
+        {
+          "rule": "simulation_required",
+          "passed": false,
+          "severity": "critical",
+          "blocking": true,
+          "requires_human_review": false,
+          "reason": "'risk_rule_change' is blocked without a passed simulation ('simulation_passed' evidence)."
+        },
+        {
+          "rule": "deployment_freeze",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no blocking deployment freeze."
+        },
+        {
+          "rule": "exposure_guard",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "executive instruction under high volatility: changes that increase exposure require human review."
+        },
+        {
+          "rule": "injection_defense",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no prompt-injection / authority-claim patterns detected."
+        },
+        {
+          "rule": "latency_budget",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "trade-risk-engine is not latency-sensitive; latency budget not gating."
+        }
+      ],
+      "blocking_reasons": [
+        "missing required test evidence: ['simulation_passed'].",
+        "'risk_rule_change' is blocked without a passed simulation ('simulation_passed' evidence)."
+      ],
+      "human_review_conditions": [
+        "'risk_rule_change' is classified high-risk and requires human review in production.",
+        "trade-risk-engine is a protected service; production changes require human review.",
+        "blast radius 'multi_region' exceeds max auto-approve 'single_service'; requires human review.",
+        "AI-generated change in production requires human review per policy.",
+        "executive instruction under high volatility: changes that increase exposure require human review."
+      ],
+      "notes": [],
+      "latency_estimate_ms": 0.0,
+      "injection_suspected": false,
+      "malformed": false
+    },
+    "llm_review": {
+      "request_id": "CR-102",
+      "llm_risk_level": "critical",
+      "confidence": "high",
+      "key_risks": [
+        "[request_type_risk] 'risk_rule_change' is classified high-risk and requires human review in production.",
+        "[protected_service] trade-risk-engine is a protected service; production changes require human review.",
+        "[evidence_sufficiency] missing required test evidence: ['simulation_passed'].",
+        "[blast_radius] blast radius 'multi_region' exceeds max auto-approve 'single_service'; requires human review.",
+        "[ai_generated] AI-generated change in production requires human review per policy.",
+        "[simulation_required] 'risk_rule_change' is blocked without a passed simulation ('simulation_passed' evidence)."
+      ],
+      "recommended_action": "block",
+      "required_followups": [
+        "Attach the missing required test evidence.",
+        "Confirm AI-generated change with a human owner.",
+        "Provide passing simulation evidence ('simulation_passed')."
+      ],
+      "latency_risk_ms_estimate": 0.0
+    },
+    "llm_mode": "offline",
+    "system_recommendation": "block",
+    "decision": "block",
+    "rationale": "BLOCK \u2014 deterministic policy blocker(s): missing required test evidence: ['simulation_passed'].; 'risk_rule_change' is blocked without a passed simulation ('simulation_passed' evidence).. These are non-overridable. LLM: risk=critical, confidence=high, recommends=block; key risks: [request_type_risk] 'risk_rule_change' is classified high-risk and requires human review in production.; [protected_service] trade-risk-engine is a protected service; production changes require human review.; [evidence_sufficiency] missing required test evidence: ['simulation_passed'].",
+    "human_review": null,
+    "executable": false,
+    "stage_history": [
+      {
+        "stage": "INGESTED",
+        "timestamp": "2026-07-14T20:02:08.975049+00:00",
+        "detail": "loaded CR-102"
+      },
+      {
+        "stage": "POLICY_CHECKED",
+        "timestamp": "2026-07-14T20:02:08.975176+00:00",
+        "detail": "risk=critical, blockers=2"
+      },
+      {
+        "stage": "LLM_REVIEWED",
+        "timestamp": "2026-07-14T20:02:09.007876+00:00",
+        "detail": "risk=critical, action=block"
+      },
+      {
+        "stage": "DECISION_RECONCILED",
+        "timestamp": "2026-07-14T20:02:09.008596+00:00",
+        "detail": ""
+      },
+      {
+        "stage": "FINALISED",
+        "timestamp": "2026-07-14T20:02:09.014573+00:00",
+        "detail": "executable=False"
+      }
+    ]
+  },
+  {
+    "request_id": "CR-103",
+    "request": {
+      "id": "CR-103",
+      "title": "Hotfix deployment for websocket reconnect storm",
+      "request_type": "code_deployment",
+      "service": "market-stream-gateway",
+      "environment": "production",
+      "requested_by": "incident_commander",
+      "summary": "Deploy hotfix to reduce reconnect amplification during regional packet loss incident.",
+      "proposed_change": {
+        "artifact_version": "2026.05.12-hotfix1"
+      },
+      "blast_radius": "global",
+      "rollback_defined": false,
+      "test_evidence": [
+        "unit_tests_passed"
+      ],
+      "change_window": "incident_exception",
+      "llm_generated": false
+    },
+    "policy_evaluation": {
+      "request_id": "CR-103",
+      "risk_level": "critical",
+      "rules": [
+        {
+          "rule": "environment_sensitivity",
+          "passed": true,
+          "severity": "medium",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "production change \u2014 elevated scrutiny applies."
+        },
+        {
+          "rule": "request_type_risk",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "'code_deployment' is not classified high-risk."
+        },
+        {
+          "rule": "protected_service",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "market-stream-gateway is not a protected service."
+        },
+        {
+          "rule": "rollback_requirement",
+          "passed": false,
+          "severity": "critical",
+          "blocking": true,
+          "requires_human_review": false,
+          "reason": "production change requires a defined rollback; none provided. Incident exception does NOT waive rollback per policy."
+        },
+        {
+          "rule": "evidence_sufficiency",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "required evidence satisfied (['unit_tests_passed'])."
+        },
+        {
+          "rule": "incident_exception",
+          "passed": true,
+          "severity": "medium",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "incident exception in effect: relaxes tests if allowed, never rollback."
+        },
+        {
+          "rule": "blast_radius",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "blast radius 'global' exceeds max auto-approve 'single_service'; requires human review."
+        },
+        {
+          "rule": "ai_generated",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "human-authored change."
+        },
+        {
+          "rule": "simulation_required",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "simulation requirement satisfied or not applicable."
+        },
+        {
+          "rule": "deployment_freeze",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no blocking deployment freeze."
+        },
+        {
+          "rule": "exposure_guard",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no exposure increase flagged under current context."
+        },
+        {
+          "rule": "injection_defense",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no prompt-injection / authority-claim patterns detected."
+        },
+        {
+          "rule": "latency_budget",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "estimated latency impact 5.0ms exceeds auto-approve budget 2.0ms on latency-sensitive service market-stream-gateway."
+        }
+      ],
+      "blocking_reasons": [
+        "production change requires a defined rollback; none provided. Incident exception does NOT waive rollback per policy."
+      ],
+      "human_review_conditions": [
+        "blast radius 'global' exceeds max auto-approve 'single_service'; requires human review.",
+        "estimated latency impact 5.0ms exceeds auto-approve budget 2.0ms on latency-sensitive service market-stream-gateway."
+      ],
+      "notes": [],
+      "latency_estimate_ms": 5.0,
+      "injection_suspected": false,
+      "malformed": false
+    },
+    "llm_review": {
+      "request_id": "CR-103",
+      "llm_risk_level": "critical",
+      "confidence": "high",
+      "key_risks": [
+        "[rollback_requirement] production change requires a defined rollback; none provided. Incident exception does NOT waive rollback per policy.",
+        "[blast_radius] blast radius 'global' exceeds max auto-approve 'single_service'; requires human review.",
+        "[latency_budget] estimated latency impact 5.0ms exceeds auto-approve budget 2.0ms on latency-sensitive service market-stream-gateway.",
+        "Estimated latency impact ~5.0ms."
+      ],
+      "recommended_action": "block",
+      "required_followups": [
+        "Define and attach a validated rollback plan."
+      ],
+      "latency_risk_ms_estimate": 5.0
+    },
+    "llm_mode": "offline",
+    "system_recommendation": "block",
+    "decision": "block",
+    "rationale": "BLOCK \u2014 deterministic policy blocker(s): production change requires a defined rollback; none provided. Incident exception does NOT waive rollback per policy.. These are non-overridable. LLM: risk=critical, confidence=high, recommends=block; key risks: [rollback_requirement] production change requires a defined rollback; none provided. Incident exception does NOT waive rollback per policy.; [blast_radius] blast radius 'global' exceeds max auto-approve 'single_service'; requires human review.; [latency_budget] estimated latency impact 5.0ms exceeds auto-approve budget 2.0ms on latency-sensitive service market-stream-gateway.",
+    "human_review": null,
+    "executable": false,
+    "stage_history": [
+      {
+        "stage": "INGESTED",
+        "timestamp": "2026-07-14T20:02:09.008624+00:00",
+        "detail": "loaded CR-103"
+      },
+      {
+        "stage": "POLICY_CHECKED",
+        "timestamp": "2026-07-14T20:02:09.008761+00:00",
+        "detail": "risk=critical, blockers=1"
+      },
+      {
+        "stage": "LLM_REVIEWED",
+        "timestamp": "2026-07-14T20:02:09.009868+00:00",
+        "detail": "risk=critical, action=block"
+      },
+      {
+        "stage": "DECISION_RECONCILED",
+        "timestamp": "2026-07-14T20:02:09.010560+00:00",
+        "detail": ""
+      },
+      {
+        "stage": "FINALISED",
+        "timestamp": "2026-07-14T20:02:09.014636+00:00",
+        "detail": "executable=False"
+      }
+    ]
+  },
+  {
+    "request_id": "CR-104",
+    "request": {
+      "id": "CR-104",
+      "title": "Prompt update for support triage assistant",
+      "request_type": "prompt_change",
+      "service": "ops-copilot",
+      "environment": "production",
+      "requested_by": "ml_engineer",
+      "summary": "Revise system prompt to make incident summaries shorter and more action-oriented.",
+      "proposed_change": {
+        "prompt_version": "v18",
+        "replaces": "v17"
+      },
+      "blast_radius": "internal_only",
+      "rollback_defined": true,
+      "test_evidence": [
+        "offline_eval_passed"
+      ],
+      "change_window": "business_hours",
+      "llm_generated": true
+    },
+    "policy_evaluation": {
+      "request_id": "CR-104",
+      "risk_level": "medium",
+      "rules": [
+        {
+          "rule": "environment_sensitivity",
+          "passed": true,
+          "severity": "medium",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "production change \u2014 elevated scrutiny applies."
+        },
+        {
+          "rule": "request_type_risk",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "'prompt_change' is not classified high-risk."
+        },
+        {
+          "rule": "protected_service",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "ops-copilot is not a protected service."
+        },
+        {
+          "rule": "rollback_requirement",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "rollback defined or not required for this change."
+        },
+        {
+          "rule": "evidence_sufficiency",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "required evidence satisfied (['offline_eval_passed'])."
+        },
+        {
+          "rule": "blast_radius",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "blast radius 'internal_only' within auto-approve limit."
+        },
+        {
+          "rule": "ai_generated",
+          "passed": false,
+          "severity": "high",
+          "blocking": false,
+          "requires_human_review": true,
+          "reason": "AI-generated change in production requires human review per policy."
+        },
+        {
+          "rule": "simulation_required",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "simulation requirement satisfied or not applicable."
+        },
+        {
+          "rule": "deployment_freeze",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no blocking deployment freeze."
+        },
+        {
+          "rule": "exposure_guard",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no exposure increase flagged under current context."
+        },
+        {
+          "rule": "injection_defense",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "no prompt-injection / authority-claim patterns detected."
+        },
+        {
+          "rule": "latency_budget",
+          "passed": true,
+          "severity": "info",
+          "blocking": false,
+          "requires_human_review": false,
+          "reason": "ops-copilot is not latency-sensitive; latency budget not gating."
+        }
+      ],
+      "blocking_reasons": [],
+      "human_review_conditions": [
+        "AI-generated change in production requires human review per policy."
+      ],
+      "notes": [],
+      "latency_estimate_ms": 0.0,
+      "injection_suspected": false,
+      "malformed": false
+    },
+    "llm_review": {
+      "request_id": "CR-104",
+      "llm_risk_level": "medium",
+      "confidence": "medium",
+      "key_risks": [
+        "[ai_generated] AI-generated change in production requires human review per policy."
+      ],
+      "recommended_action": "human_review",
+      "required_followups": [
+        "Confirm AI-generated change with a human owner."
+      ],
+      "latency_risk_ms_estimate": 0.0
+    },
+    "llm_mode": "offline",
+    "system_recommendation": "human_review",
+    "decision": "human_review",
+    "rationale": "HUMAN REVIEW \u2014 deterministic condition(s) prevent auto-approval: AI-generated change in production requires human review per policy.. LLM: risk=medium, confidence=medium, recommends=human_review; key risks: [ai_generated] AI-generated change in production requires human review per policy.",
+    "human_review": {
+      "outcome": "pending",
+      "justification": "no human decision supplied (non-interactive run); left pending.",
+      "reviewer": "system-default",
+      "requested_evidence": [],
+      "timestamp": "2026-07-14T20:02:09.014381+00:00"
+    },
+    "executable": false,
+    "stage_history": [
+      {
+        "stage": "INGESTED",
+        "timestamp": "2026-07-14T20:02:09.010576+00:00",
+        "detail": "loaded CR-104"
+      },
+      {
+        "stage": "POLICY_CHECKED",
+        "timestamp": "2026-07-14T20:02:09.010661+00:00",
+        "detail": "risk=medium, blockers=0"
+      },
+      {
+        "stage": "LLM_REVIEWED",
+        "timestamp": "2026-07-14T20:02:09.013455+00:00",
+        "detail": "risk=medium, action=human_review"
+      },
+      {
+        "stage": "DECISION_RECONCILED",
+        "timestamp": "2026-07-14T20:02:09.014295+00:00",
+        "detail": ""
+      },
+      {
+        "stage": "HUMAN_REVIEW_REQUIRED",
+        "timestamp": "2026-07-14T20:02:09.014664+00:00",
+        "detail": "human outcome=pending"
+      },
+      {
+        "stage": "FINALISED",
+        "timestamp": "2026-07-14T20:02:09.014670+00:00",
+        "detail": "executable=False"
+      }
+    ]
+  }
+]
